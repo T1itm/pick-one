@@ -1,81 +1,78 @@
+"""Dice duel game: each player rolls a die, and the highest roll wins."""
+
 import random
 
-from pick_one.dice import (
-    duel,
-    find_leaders,
-    parse_players,
-    play,
-    roll,
-    validate_players,
-)
+MIN_PLAYERS = 2
+MAX_PLAYERS = 8
+SIDES = 6
 
 
-class FakeRng:
-    """Returns the given numbers in order, so tests know every roll."""
-
-    def __init__(self, values):
-        self.values = iter(values)
-
-    def randint(self, low, high):
-        return next(self.values)
+def parse_players(text):
+    """Split text by commas or new lines, trim spaces, and drop empty names."""
+    parts = text.replace("\n", ",").split(",")
+    return [part.strip() for part in parts if part.strip()]
 
 
-def test_parse_players_splits_and_trims():
-    assert parse_players(" Dongjun, Seungho ,\nMinsu,, ") == ["Dongjun", "Seungho", "Minsu"]
+def validate_players(players):
+    """Return an error message if the player list is not allowed, otherwise None."""
+    if len(players) < MIN_PLAYERS:
+        return f"Please enter at least {MIN_PLAYERS} players."
+    if len(players) > MAX_PLAYERS:
+        return f"Please enter at most {MAX_PLAYERS} players."
+    if len(set(players)) != len(players):
+        return "Player names must be different."
+    return None
 
 
-def test_validate_players_checks_count_and_duplicates():
-    assert validate_players(["A"]) == "Please enter at least 2 players."
-    assert validate_players([str(n) for n in range(9)]) == "Please enter at most 8 players."
-    assert validate_players(["A", "A"]) == "Player names must be different."
-    assert validate_players(["A", "B"]) is None
+def roll(rng=random):
+    """Roll one six-sided die."""
+    return rng.randint(1, SIDES)
 
 
-def test_roll_is_always_between_1_and_6():
-    rng = random.Random(1)
-    rolls = {roll(rng) for _ in range(500)}
-    assert rolls == {1, 2, 3, 4, 5, 6}
+def roll_all(players, rng=random):
+    """Roll one die for each player and return {name: roll}."""
+    return {player: roll(rng) for player in players}
 
 
-def test_find_leaders_returns_one_or_more_players():
-    assert find_leaders({"A": 3, "B": 5, "C": 2}) == ["B"]
-    assert find_leaders({"A": 6, "B": 6, "C": 2}) == ["A", "B"]
+def find_leaders(rolls):
+    """Return the players who rolled the highest number."""
+    top = max(rolls.values())
+    return [player for player, value in rolls.items() if value == top]
 
 
-def test_duel_without_tie_has_one_round():
-    winner, rounds = duel(["A", "B", "C"], FakeRng([2, 5, 1]))
-    assert winner == "B"
-    assert rounds == [{"A": 2, "B": 5, "C": 1}]
+def duel(players, rng=random):
+    """Roll until there is one winner. Only tied leaders roll again.
+
+    Returns (winner, rounds), where rounds is a list of {name: roll} dicts.
+    """
+    contenders = list(players)
+    rounds = []
+    while True:
+        rolls = roll_all(contenders, rng)
+        rounds.append(rolls)
+        leaders = find_leaders(rolls)
+        if len(leaders) == 1:
+            return leaders[0], rounds
+        contenders = leaders
 
 
-def test_duel_only_tied_players_roll_again():
-    # Round 1: A and C tie with 6. Round 2: only A and C roll; C wins.
-    winner, rounds = duel(["A", "B", "C"], FakeRng([6, 3, 6, 2, 4]))
-    assert winner == "C"
-    assert rounds == [{"A": 6, "B": 3, "C": 6}, {"A": 2, "C": 4}]
+def play(input_fn=input, print_fn=print, rng=random):
+    """Ask for player names, run the duel, and show every round."""
+    print_fn("\n=== Dice duel ===")
+    print_fn(f"Enter {MIN_PLAYERS}-{MAX_PLAYERS} player names separated by commas.")
+    while True:
+        players = parse_players(input_fn("Players: "))
+        error = validate_players(players)
+        if error is None:
+            break
+        print_fn(error)
 
-
-def test_duel_is_repeatable_with_same_seed():
-    players = ["A", "B", "C", "D"]
-    assert duel(players, random.Random(42)) == duel(players, random.Random(42))
-
-
-def test_play_asks_again_after_invalid_input():
-    answers = iter(["Solo", "A, B"])
-    output = []
-    winner = play(
-        input_fn=lambda prompt: next(answers),
-        print_fn=output.append,
-        rng=FakeRng([1, 4]),
-    )
-    assert "Please enter at least 2 players." in output
-    assert winner == "B"
-    assert output[-1] == "Winner: B"
-
-
-def test_play_shows_tie_message():
-    answers = iter(["A, B"])
-    output = []
-    play(input_fn=lambda prompt: next(answers), print_fn=output.append, rng=FakeRng([5, 5, 2, 3]))
-    assert "Tie! A, B roll again." in output
-    assert output[-1] == "Winner: B"
+    winner, rounds = duel(players, rng)
+    for number, rolls in enumerate(rounds, start=1):
+        if number > 1:
+            print_fn(f"Tie! {', '.join(rolls)} roll again.")
+        print_fn(f"Round {number}:")
+        for player, value in rolls.items():
+            print_fn(f"  {player} rolled {value}")
+    print_fn(f"Winner: {winner}")
+    return winner
