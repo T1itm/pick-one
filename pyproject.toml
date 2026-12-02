@@ -1,3 +1,19 @@
-   [tool.pytest.ini_options]
-   pythonpath = ["src"]
-   testpaths = ["tests"]
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pick-one"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["flask"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"pick_one.web" = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
