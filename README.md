@@ -14,14 +14,14 @@ Groups of friends or classmates who want a fun, fair way to decide something by 
 ## Setup and run
 Requirements: Python 3.11 or later.
 
-> The commands below will be updated once the project structure is final.
-
     git clone https://github.com/T1itm/pick-one.git
     cd pick-one
     python3 -m venv .venv
     source .venv/bin/activate    # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
-    python3 -m pick_one
+    pip install -e .
+    python -m pick_one    # terminal version
+    python -m pick_one.web    # web version, then open http://127.0.0.1:5000
 
 ## Example usage
 To be added once the first game is working.
@@ -35,7 +35,7 @@ To be added once the first game is working.
 This project is released under the MIT License. We chose MIT because it is simple, permissive, and well suited to a small course project that others may reuse. See [LICENSE](LICENSE).
 
 ## Contributing
-See CONTRIBUTING.md (coming soon) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Current limitations
 The project is in an early stage. Features and setup instructions are still being developed.
