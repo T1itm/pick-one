@@ -1,0 +1,70 @@
+.dice-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+}
+
+.dice-form textarea {
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.dice-form button {
+  align-self: flex-start;
+  padding: 8px 20px;
+  font: inherit;
+  color: #fff;
+  cursor: pointer;
+  background: #1d2b53;
+  border: 0;
+  border-radius: 6px;
+}
+
+.dice-error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+.dice-result {
+  margin-top: 24px;
+}
+
+.dice-round {
+  margin-bottom: 16px;
+}
+
+.dice-tie {
+  color: #8a5a00;
+  font-weight: bold;
+}
+
+.dice-rolls {
+  padding: 0;
+  list-style: none;
+}
+
+.dice-rolls li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.die {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  font-weight: bold;
+  line-height: 36px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid #1d2b53;
+  border-radius: 8px;
+}
+
+.dice-winner {
+  font-size: 1.5rem;
+}
