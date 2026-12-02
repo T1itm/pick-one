@@ -1,6 +1,11 @@
 """Main menu for Pick-One."""
 
+from pick_one import dice, spinner
+
 GAMES = {"1": "Ladder", "2": "Spinner", "3": "Dice duel"}
+
+PLAYERS = {"2": spinner.play, "3": dice.play}
+
 QUIT = "4"
 
 
@@ -27,4 +32,8 @@ def run_menu(input_fn=input, print_fn=print):
             print_fn("Bye!")
             return
         else:
-            print_fn(f"{GAMES[choice]} is coming soon.")
+            play = PLAYERS.get(choice)
+            if play is None:
+                print_fn(f"{GAMES[choice]} is coming soon.")
+            else:
+                play(input_fn=input_fn, print_fn=print_fn)
