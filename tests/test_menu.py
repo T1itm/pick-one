@@ -30,7 +30,23 @@ def test_invalid_choice_shows_message_and_menu_continues():
     assert output[-1] == "Bye!"
 
 
-def test_game_choice_returns_to_menu():
-    output = run_with_inputs(["2", "4"])
-    assert "Spinner is coming soon." in output
+def test_unfinished_game_shows_coming_soon_and_returns_to_menu():
+    output = run_with_inputs(["1", "4"])
+    assert "Ladder is coming soon." in output
     assert output.count("\n=== Pick-One ===") == 2
+
+
+def test_choosing_spinner_runs_it_and_returns_to_menu():
+    output = run_with_inputs(["2", "A, B", "4"])
+    assert "\n=== Spinner ===" in output
+    assert any(line.startswith("The spinner picked: ") for line in output)
+    assert output.count("\n=== Pick-One ===") == 2
+    assert output[-1] == "Bye!"
+
+
+def test_choosing_dice_runs_the_duel_and_returns_to_menu():
+    output = run_with_inputs(["3", "A, B", "4"])
+    assert "\n=== Dice duel ===" in output
+    assert any(line.startswith("Winner: ") for line in output)
+    assert output.count("\n=== Pick-One ===") == 2
+    assert output[-1] == "Bye!"
