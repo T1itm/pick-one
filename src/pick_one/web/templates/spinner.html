@@ -2,5 +2,22 @@
 {% block title %}Spinner · Pick-One{% endblock %}
 {% block content %}
 <h1>Spinner</h1>
-<p>Coming soon.</p>
+<p>Enter {{ min_items }}-{{ max_items }} items separated by commas. The spinner picks one at random.</p>
+<form method="post">
+  <label for="items">Items</label>
+  <input id="items" name="items" type="text" value="{{ text }}" placeholder="Dongjun, Seungho, Jiho">
+  <button type="submit">Spin</button>
+</form>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+{% if result %}
+<p>The spinner picked:</p>
+<p class="result">{{ result }}</p>
+<ul>
+  {% for item in items %}
+  <li>{% if item == result %}<strong>{{ item }}</strong>{% else %}{{ item }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
 {% endblock %}
