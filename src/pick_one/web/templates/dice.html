@@ -1,6 +1,32 @@
 {% extends "base.html" %}
 {% block title %}Dice duel · Pick-One{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='dice.css') }}">{% endblock %}
 {% block content %}
 <h1>Dice duel</h1>
-<p>Coming soon.</p>
+<p>Enter 2-8 player names separated by commas or new lines. The highest roll wins.</p>
+<form method="post" action="{{ url_for('dice.page') }}" class="dice-form">
+  <textarea name="players" rows="4" placeholder="Alice, Bob, Chris">{{ players_text or "" }}</textarea>
+  <button type="submit">Roll the dice</button>
+</form>
+{% if error %}
+<p class="dice-error" role="alert">{{ error }}</p>
+{% endif %}
+{% if winner %}
+<section class="dice-result">
+  {% for rolls in rounds %}
+  <div class="dice-round">
+    {% if not loop.first %}
+    <p class="dice-tie">Tie! {{ rolls.keys()|join(", ") }} roll again.</p>
+    {% endif %}
+    <h2>Round {{ loop.index }}</h2>
+    <ul class="dice-rolls">
+      {% for player, value in rolls.items() %}
+      <li><span class="dice-name">{{ player }}</span> <span class="die">{{ value }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <p class="dice-winner">Winner: <strong>{{ winner }}</strong></p>
+</section>
+{% endif %}
 {% endblock %}
