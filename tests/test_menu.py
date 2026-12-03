@@ -1,4 +1,4 @@
-from pick_one.menu import parse_choice, run_menu
+from pick_one.menu import GAME_RUNNERS, parse_choice, run_menu
 
 
 def test_parse_choice_accepts_valid_numbers():
@@ -30,10 +30,20 @@ def test_invalid_choice_shows_message_and_menu_continues():
     assert output[-1] == "Bye!"
 
 
-def test_unfinished_game_shows_coming_soon_and_returns_to_menu():
+def test_game_without_a_runner_shows_coming_soon_and_returns_to_menu(monkeypatch):
+    monkeypatch.delitem(GAME_RUNNERS, "1")
     output = run_with_inputs(["1", "4"])
     assert "Ladder is coming soon." in output
     assert output.count("\n=== Pick-One ===") == 2
+
+
+def test_choosing_ladder_runs_it_and_returns_to_menu():
+    output = run_with_inputs(["1", "A, B", "x, y", "4"])
+    assert "\n=== Ladder ===" in output
+    assert any(line.startswith("A -> ") for line in output)
+    assert any(line.startswith("B -> ") for line in output)
+    assert output.count("\n=== Pick-One ===") == 2
+    assert output[-1] == "Bye!"
 
 
 def test_choosing_spinner_runs_it_and_returns_to_menu():

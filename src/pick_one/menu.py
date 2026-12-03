@@ -1,10 +1,10 @@
 """Main menu for Pick-One."""
 
-from pick_one import dice, spinner
+from pick_one import dice, ladder, spinner
 
 GAMES = {"1": "Ladder", "2": "Spinner", "3": "Dice duel"}
 
-GAME_RUNNERS = {"2": spinner.play, "3": dice.play}
+GAME_RUNNERS = {"1": ladder.play, "2": spinner.play, "3": dice.play}
 
 QUIT = "4"
 
