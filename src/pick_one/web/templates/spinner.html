@@ -1,23 +1,45 @@
 {% extends "base.html" %}
+
 {% block title %}Spinner · Pick-One{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='spinner.css') }}">
+{% endblock %}
+
 {% block content %}
 <h1>Spinner</h1>
 <p>Enter {{ min_items }}-{{ max_items }} items separated by commas. The spinner picks one at random.</p>
+
 <form method="post">
   <label for="items">Items</label>
   <input id="items" name="items" type="text" value="{{ text }}" placeholder="Dongjun, Seungho, Jiho">
   <button type="submit">Spin</button>
 </form>
+
 {% if error %}
 <p class="error">{{ error }}</p>
 {% endif %}
+
 {% if result %}
-<p>The spinner picked:</p>
-<p class="result">{{ result }}</p>
-<ul>
-  {% for item in items %}
-  <li>{% if item == result %}<strong>{{ item }}</strong>{% else %}{{ item }}{% endif %}</li>
-  {% endfor %}
-</ul>
+<div class="wheel-area">
+  <div class="wheel-pointer" aria-hidden="true"></div>
+  <canvas id="wheel" width="360" height="360" role="img" aria-label="Spinner wheel"
+          data-items='{{ items|tojson }}' data-result-index="{{ result_index }}"></canvas>
+</div>
+<div id="spinner-result">
+  <p>The spinner picked:</p>
+  <p class="result">{{ result }}</p>
+  <ul class="item-list">
+    {% for item in items %}
+    <li>{% if loop.index0 == result_index %}<strong>{{ item }}</strong>{% else %}{{ item }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if result %}
+<script src="{{ url_for('static', filename='spinner.js') }}"></script>
 {% endif %}
 {% endblock %}

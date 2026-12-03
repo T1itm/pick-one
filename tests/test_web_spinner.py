@@ -1,3 +1,4 @@
+import json
 import random
 
 import pytest
@@ -56,4 +57,27 @@ def test_spinner_escapes_html_in_items(client):
     html = client.post("/spinner", data={"items": "<b>A</b>, B"}).get_data(as_text=True)
     assert "<b>A</b>" not in html
     assert "&lt;b&gt;A&lt;/b&gt;" in html
-  
+
+
+def test_spinner_page_loads_its_css_but_no_script_before_spinning(client):
+    html = client.get("/spinner").get_data(as_text=True)
+    assert "/static/spinner.css" in html
+    assert "/static/spinner.js" not in html
+
+
+def test_wheel_data_points_to_the_picked_item(client):
+    html = client.post("/spinner", data={"items": "A, B, C, D"}).get_data(as_text=True)
+    assert "/static/spinner.js" in html
+    items_json = html.split("data-items='")[1].split("'")[0]
+    index = int(html.split('data-result-index="')[1].split('"')[0])
+    assert json.loads(items_json)[index] == picked_item(html)
+
+
+def test_spinner_static_files_are_served(client):
+    assert client.get("/static/spinner.css").status_code == 200
+    assert client.get("/static/spinner.js").status_code == 200
+
+
+def test_only_the_picked_entry_is_bold_when_items_repeat(client):
+    html = client.post("/spinner", data={"items": "A, A, B"}).get_data(as_text=True)
+    assert html.count("<strong>") == 1
