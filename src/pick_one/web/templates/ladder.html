@@ -1,6 +1,61 @@
 {% extends "base.html" %}
 {% block title %}Ladder · Pick-One{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='ladder.css') }}">
+{% endblock %}
 {% block content %}
-<h1>Ladder</h1>
-<p>Coming soon.</p>
+<section class="ladder-page">
+  <h1>Ladder</h1>
+  <p>
+    Enter {{ min_players }}-{{ max_players }} names separated by commas, then one result for each name.
+    Each name and result can be up to {{ max_label_width }} columns wide (a Korean character counts as 2).
+  </p>
+  <form method="post">
+    <div class="field">
+      <label for="names">Names</label>
+      <input id="names" name="names" type="text" value="{{ names_text }}" placeholder="Dongjun, Seungho, Jiho">
+    </div>
+    <div class="field">
+      <label for="results">Results</label>
+      <input id="results" name="results" type="text" value="{{ results_text }}" placeholder="Pay, Free, Free">
+    </div>
+    <button type="submit">Start</button>
+  </form>
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+  {% if ladder %}
+  {# Geometry: one vertical rail per player, one horizontal rung where the ladder has one. #}
+  {% set count = names|length %}
+  {% set left = 45 %}
+  {% set gap = 90 %}
+  {% set row_gap = 30 %}
+  {% set rail_top = 32 %}
+  {% set rail_bottom = rail_top + (ladder|length + 1) * row_gap %}
+  {% set width = left * 2 + (count - 1) * gap %}
+  {% set height = rail_bottom + 36 %}
+  <svg class="ladder" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="Ladder for {{ count }} players">
+    {% for name in names %}
+    <text class="label" x="{{ left + loop.index0 * gap }}" y="20" text-anchor="middle">{{ name }}</text>
+    <line class="rail" x1="{{ left + loop.index0 * gap }}" y1="{{ rail_top }}" x2="{{ left + loop.index0 * gap }}" y2="{{ rail_bottom }}"/>
+    {% endfor %}
+    {% for row in ladder %}
+    {% set y = rail_top + loop.index * row_gap %}
+    {% for has_rung in row %}
+    {% if has_rung %}
+    <line class="rung" x1="{{ left + loop.index0 * gap }}" y1="{{ y }}" x2="{{ left + (loop.index0 + 1) * gap }}" y2="{{ y }}"/>
+    {% endif %}
+    {% endfor %}
+    {% endfor %}
+    {% for result in results %}
+    <text class="label" x="{{ left + loop.index0 * gap }}" y="{{ rail_bottom + 22 }}" text-anchor="middle">{{ result }}</text>
+    {% endfor %}
+  </svg>
+  <ul class="matches">
+    {% for name, result in matched %}
+    <li>{{ name }} -&gt; {{ result }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
 {% endblock %}

@@ -1,0 +1,42 @@
+.ladder-page .field {
+  margin-bottom: 12px;
+}
+
+.ladder-page label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ladder-page input[type="text"] {
+  width: 100%;
+  max-width: 480px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+.ladder-page .error {
+  color: #b00020;
+}
+
+.ladder-page .ladder {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px 0 8px;
+}
+
+.ladder-page .rail,
+.ladder-page .rung {
+  stroke: #1d2b53;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ladder-page .label {
+  font-size: 14px;
+  fill: #222;
+}
+
+.ladder-page .matches {
+  padding-left: 20px;
+}
