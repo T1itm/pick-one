@@ -24,7 +24,19 @@ Requirements: Python 3.11 or later.
     python -m pick_one.web    # web version, then open http://127.0.0.1:5000
 
 ## Example usage
-To be added once the first game is working.
+Terminal version (ladder game):
+
+```text
+$ python -m pick_one
+Choose a game: 1
+Enter 2-10 names separated by commas: Ann, Ben
+Enter 2 results separated by commas: x, y
+(the ladder is drawn here)
+Ann -> y
+Ben -> x
+```
+
+Web version: run `python -m pick_one.web`, open http://127.0.0.1:5000, choose Ladder, and enter the names `Ann, Ben` and the results `x, y`.
 
 ## Team
 - seunghochoii
@@ -38,4 +50,7 @@ This project is released under the MIT License. We chose MIT because it is simpl
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Current limitations
-The project is in an early stage. Features and setup instructions are still being developed.
+- Ladder, spinner, and dice duel all work in both the terminal and the web version.
+- Only the spinner has an animation; the ladder and dice duel have none.
+- Local use only: there is no hosted version, so run it on your own computer.
+- On macOS, port 5000 may clash with AirPlay Receiver and return 403: turn off AirPlay Receiver or run on another port, e.g. `flask --app pick_one.web.app:create_app run --port 5001`.
