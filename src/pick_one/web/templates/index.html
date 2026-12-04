@@ -1,12 +1,41 @@
 {% extends "base.html" %}
+{% block head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+{% endblock %}
 {% block content %}
-<h1>Choose a game</h1>
+<div class="home-page">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Who pays this time?</h1>
+    <p>Pick a game, type everyone's names, and let Pickle decide. No arguing, no favourites.</p>
+  </div>
+  <div class="hero-mascot">
+    <p class="bubble">I'll pick one!</p>
+    <img src="{{ url_for('static', filename='pickle.svg') }}" alt="Pickle, a smiling pickle waving a flag with the number 1" width="260" height="300">
+  </div>
+</section>
+
+<h2 class="section-title">Choose a game</h2>
 <div class="cards">
   {% for game in games %}
-  <a class="card" href="{{ url_for(game.endpoint) }}">
-    <h2>{{ game.name }}</h2>
+  <a class="card card-{{ loop.index }}" href="{{ url_for(game.endpoint) }}">
+    <span class="card-icon" aria-hidden="true">
+      {% if game.endpoint == "ladder.page" %}
+      <svg viewBox="0 0 48 48"><path d="M12 6v36M36 6v36M12 14h24M12 26h24M12 36h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      {% elif game.endpoint == "spinner.page" %}
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="17" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 26V9M24 26l14 9M24 26l-14 9" stroke="currentColor" stroke-width="3"/><path d="M19 2h10l-5 7z" fill="currentColor"/></svg>
+      {% else %}
+      <svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="17" cy="17" r="3.5" fill="currentColor"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/><circle cx="31" cy="31" r="3.5" fill="currentColor"/></svg>
+      {% endif %}
+    </span>
+    <h3>{{ game.name }}</h3>
     <p>{{ game.description }}</p>
+    <span class="card-play">Play {{ game.name|lower }}</span>
   </a>
   {% endfor %}
+</div>
 </div>
 {% endblock %}
