@@ -1,0 +1,192 @@
+/* Home page only. Game pages keep the shared style.css look. */
+.home-page,
+.home-page * {
+  box-sizing: border-box;
+}
+
+body:has(.home-page) {
+  background-color: #e4f0ff;
+  background-image: radial-gradient(rgba(38, 33, 74, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.home-page {
+  --ink: #26214a;
+  --sky: #e4f0ff;
+  --paper: #ffffff;
+  --pickle: #7cc46a;
+  --tomato: #f0533e;
+  --mustard: #ffc93c;
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.home-page h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-text p {
+  max-width: 30em;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.hero-mascot {
+  position: relative;
+  justify-self: center;
+}
+
+.hero-mascot img {
+  display: block;
+  width: min(260px, 64vw);
+  height: auto;
+}
+
+.bubble {
+  position: absolute;
+  top: 6px;
+  left: -96px;
+  margin: 0;
+  padding: 10px 16px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  background: var(--mustard);
+  border: 3px solid var(--ink);
+  border-radius: 18px 18px 4px 18px;
+  transform: rotate(-6deg);
+}
+
+.home-page .section-title {
+  margin: 40px 0 16px;
+  font-size: 1.6rem;
+}
+
+.home-page .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Each game is a tear-off ticket: the notches on both sides make the shape. */
+.home-page .card {
+  --accent: var(--pickle);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 20px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--accent);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.home-page .card::before,
+.home-page .card::after {
+  position: absolute;
+  bottom: 46px;
+  width: 22px;
+  height: 22px;
+  content: "";
+  background: var(--sky);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.home-page .card::before {
+  left: -13px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.home-page .card::after {
+  right: -13px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.home-page .card-2 {
+  --accent: var(--mustard);
+}
+
+.home-page .card-3 {
+  --accent: var(--tomato);
+}
+
+.home-page .card:hover {
+  border-color: var(--ink);
+  box-shadow: 10px 10px 0 var(--accent);
+  transform: translate(-3px, -3px);
+}
+
+.home-page .card:focus-visible {
+  outline: 3px solid var(--tomato);
+  outline-offset: 3px;
+}
+
+.card-icon {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  padding: 8px;
+  background: var(--accent);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+}
+
+.card-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.home-page .card h3 {
+  margin: 16px 0 6px;
+  font-size: 1.6rem;
+}
+
+.home-page .card p {
+  flex: 1;
+  margin: 0 0 18px;
+}
+
+.card-play {
+  margin: 0 -24px;
+  padding: 12px 24px 0;
+  font-weight: 700;
+  border-top: 3px dashed var(--ink);
+}
+
+@media (max-width: 720px) {
+  .hero,
+  .home-page .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .bubble {
+    left: -70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .card {
+    transition: none;
+  }
+}
