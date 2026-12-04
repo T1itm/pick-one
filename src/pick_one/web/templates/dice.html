@@ -1,18 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Dice duel · Pick-One{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='dice.css') }}">{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dice.css') }}">
+<script defer src="{{ url_for('static', filename='dice.js') }}"></script>
+{% endblock %}
 {% block content %}
 <h1>Dice duel</h1>
-<p>Enter 2-8 player names separated by commas or new lines. The highest roll wins.</p>
-<form method="post" action="{{ url_for('dice.page') }}" class="dice-form">
+<p>Enter 2-8 player names separated by commas or new lines. Everyone rolls two dice, and the player with the lowest total is picked. Tied players roll again.</p>
+<form method="post" action="{{ url_for('dice.page') }}" class="dice-form" id="dice-form" data-roll-url="{{ url_for('dice.roll_api') }}">
   <textarea name="players" rows="4" placeholder="Alice, Bob, Chris">{{ players_text or "" }}</textarea>
   <button type="submit">Roll the dice</button>
 </form>
-{% if error %}
-<p class="dice-error" role="alert">{{ error }}</p>
-{% endif %}
-{% if winner %}
-<section class="dice-result">
+<p id="dice-error" class="dice-error" role="alert">{{ error or "" }}</p>
+<section id="dice-stage" class="dice-result">
+  {% if loser %}
   {% for rolls in rounds %}
   <div class="dice-round">
     {% if not loop.first %}
@@ -20,13 +21,18 @@
     {% endif %}
     <h2>Round {{ loop.index }}</h2>
     <ul class="dice-rolls">
-      {% for player, value in rolls.items() %}
-      <li><span class="dice-name">{{ player }}</span> <span class="die">{{ value }}</span></li>
+      {% for player, dice in rolls.items() %}
+      <li>
+        <span class="dice-name">{{ player }}</span>
+        <span class="die-static">{{ dice[0] }}</span> +
+        <span class="die-static">{{ dice[1] }}</span> =
+        <strong>{{ dice[0] + dice[1] }}</strong>
+      </li>
       {% endfor %}
     </ul>
   </div>
   {% endfor %}
-  <p class="dice-winner">Winner: <strong>{{ winner }}</strong></p>
+  <p class="dice-winner">Picked: <strong>{{ loser }}</strong></p>
+  {% endif %}
 </section>
-{% endif %}
 {% endblock %}
