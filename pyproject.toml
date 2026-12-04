@@ -12,7 +12,7 @@ dependencies = ["flask"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"pick_one.web" = ["templates/*.html", "static/*.css", "static/*.js"]
+"pick_one.web" = ["templates/*.html", "static/*.css", "static/*.js", "static/*.svg"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
