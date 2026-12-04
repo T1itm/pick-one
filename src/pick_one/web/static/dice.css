@@ -68,3 +68,73 @@
 .dice-winner {
   font-size: 1.5rem;
 }
+
+.die3 {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 56px;
+  height: 56px;
+  padding: 6px;
+  background: #fff;
+  border: 2px solid #1d2b53;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.pip-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pip {
+  width: 10px;
+  height: 10px;
+  background: #1d2b53;
+  border-radius: 50%;
+}
+
+.die3.rolling {
+  animation: dice-shake 0.35s infinite;
+}
+
+@keyframes dice-shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-4px, 3px) rotate(-18deg);
+  }
+  50% {
+    transform: translate(3px, -4px) rotate(14deg);
+  }
+  75% {
+    transform: translate(-3px, -2px) rotate(-10deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.dice-total {
+  min-width: 56px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.dice-rolls li.lowest {
+  padding: 4px 8px;
+  background: #ffe9e9;
+  border-radius: 10px;
+  outline: 2px solid #b00020;
+}
+
+.die-static {
+  display: inline-block;
+  min-width: 28px;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #1d2b53;
+  border-radius: 6px;
+}
