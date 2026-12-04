@@ -76,3 +76,28 @@ def play(input_fn=input, print_fn=print, rng=random):
             print_fn(f"  {player} rolled {value}")
     print_fn(f"Winner: {winner}")
     return winner
+
+
+def roll_pair(rng=random):
+    """Roll two dice and return (die1, die2)."""
+    return roll(rng), roll(rng)
+
+
+def find_lowest(totals):
+    """Return the players whose total is the lowest."""
+    low = min(totals.values())
+    return [player for player, value in totals.items() if value == low]
+
+
+def duel_lowest_sum(players, rng=random):
+    """Roll two dice each; lowest sum loses, ties re-roll. Returns (loser, rounds)."""
+    contenders = list(players)
+    rounds = []
+    while True:
+        rolls = {player: roll_pair(rng) for player in contenders}
+        rounds.append(rolls)
+        totals = {player: sum(dice) for player, dice in rolls.items()}
+        losers = find_lowest(totals)
+        if len(losers) == 1:
+            return losers[0], rounds
+        contenders = losers

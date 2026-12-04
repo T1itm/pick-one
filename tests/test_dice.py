@@ -2,6 +2,7 @@ import random
 
 from pick_one.dice import (
     duel,
+    duel_lowest_sum,
     find_leaders,
     parse_players,
     play,
@@ -79,3 +80,18 @@ def test_play_shows_tie_message():
     play(input_fn=lambda prompt: next(answers), print_fn=output.append, rng=FakeRng([5, 5, 2, 3]))
     assert "Tie! A, B roll again." in output
     assert output[-1] == "Winner: B"
+
+
+def test_duel_lowest_sum_picks_lowest_total():
+    rng = FakeRng([1, 2, 6, 5, 3, 4])
+    loser, rounds = duel_lowest_sum(["A", "B", "C"], rng)
+    assert loser == "A"
+    assert rounds == [{"A": (1, 2), "B": (6, 5), "C": (3, 4)}]
+
+
+def test_duel_lowest_sum_only_tied_lowest_roll_again():
+    # Round 1: A=3, B=10, C=3 tie for lowest. Round 2: A=2, C=6, so A is picked.
+    rng = FakeRng([1, 2, 5, 5, 2, 1, 1, 1, 3, 3])
+    loser, rounds = duel_lowest_sum(["A", "B", "C"], rng)
+    assert loser == "A"
+    assert list(rounds[1]) == ["A", "C"]
