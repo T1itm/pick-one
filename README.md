@@ -51,6 +51,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.
 
 ## Current limitations
 - Ladder, spinner, and dice duel all work in both the terminal and the web version.
-- The spinner and dice duel have animations (two dice roll and the lowest sum is picked); the ladder has none.
+- All three web pages have animations: the spinner wheel turns, each player's two dice roll, and the ladder draws each player's path.
+- The dice duel rules differ between versions: in the terminal each player rolls one die and the highest roll wins; on the web page each player rolls two dice and the lowest total is picked.
 - Local use only: there is no hosted version, so run it on your own computer.
 - On macOS, port 5000 may clash with AirPlay Receiver and return 403: turn off AirPlay Receiver or run on another port, e.g. `flask --app pick_one.web.app:create_app run --port 5001`.
