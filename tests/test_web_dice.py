@@ -20,24 +20,24 @@ def test_get_shows_the_player_form(client):
 
 def test_post_valid_players_shows_round_and_winner(client, monkeypatch):
     monkeypatch.setattr(
-        "pick_one.web.games.dice.duel",
-        lambda players: ("Alice", [{"Alice": 6, "Bob": 2}]),
+        "pick_one.web.games.dice.duel_lowest_sum",
+        lambda players: ("Alice", [{"Alice": (1, 2), "Bob": (6, 5)}]),
     )
     response = client.post("/dice", data={"players": "Alice, Bob"})
     html = response.get_data(as_text=True)
     assert response.status_code == 200
     assert "Round 1" in html
-    assert "Winner:" in html
+    assert "Picked:" in html
     assert "Alice" in html
     assert "Tie!" not in html
 
 
 def test_post_shows_tie_and_every_round(client, monkeypatch):
     monkeypatch.setattr(
-        "pick_one.web.games.dice.duel",
+        "pick_one.web.games.dice.duel_lowest_sum",
         lambda players: (
             "Alice",
-            [{"Alice": 4, "Bob": 4}, {"Alice": 5, "Bob": 1}],
+            [{"Alice": (2, 2), "Bob": (2, 2)}, {"Alice": (1, 2), "Bob": (5, 6)}],
         ),
     )
     response = client.post("/dice", data={"players": "Alice, Bob"})
@@ -51,7 +51,7 @@ def test_post_real_duel_always_has_a_winner(client):
     response = client.post("/dice", data={"players": "Alice\nBob\nChris"})
     html = response.get_data(as_text=True)
     assert response.status_code == 200
-    assert "Winner:" in html
+    assert "Picked:" in html
 
 
 @pytest.mark.parametrize(
@@ -68,7 +68,7 @@ def test_post_invalid_players_shows_error(client, players, message):
     html = response.get_data(as_text=True)
     assert response.status_code == 200
     assert message in html
-    assert "Winner:" not in html
+    assert "Picked:" not in html
     assert 'name="players"' in html
 
 
