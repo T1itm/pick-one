@@ -3,8 +3,8 @@
 ## Links
 - Repository: https://github.com/T1itm/pick-one
 - Project board: https://github.com/orgs/T1itm/projects/1
-- Release tag: [v1.0.0](https://github.com/T1itm/pick-one/releases/tag/v1.0.0)
-- Assessed commit: [`4a2fd87`](https://github.com/T1itm/pick-one/commit/4a2fd87)
+- Release tag: [v1.1.0](https://github.com/T1itm/pick-one/releases/tag/v1.1.0)
+- Assessed commit: [`98a7500`](https://github.com/T1itm/pick-one/commit/98a7500)
 
 ## How to run
 Requirements: Python 3.11 or later.
@@ -30,7 +30,8 @@ Sample input: enter names separated by commas, for example `Dongjun, Seungho, Ji
 - Ladder game logic and tests ([#7](https://github.com/T1itm/pick-one/issues/7), [PR #29](https://github.com/T1itm/pick-one/pull/29))
 - Ladder web page ([#30](https://github.com/T1itm/pick-one/issues/30), [PR #33](https://github.com/T1itm/pick-one/pull/33))
 - Connected the ladder to the terminal menu ([#35](https://github.com/T1itm/pick-one/issues/35), [PR #36](https://github.com/T1itm/pick-one/pull/36))
-- Reviews: [PR #4](https://github.com/T1itm/pick-one/pull/4), [PR #11](https://github.com/T1itm/pick-one/pull/11), [PR #16](https://github.com/T1itm/pick-one/pull/16), [PR #22](https://github.com/T1itm/pick-one/pull/22)
+- Ladder path animation on the web page ([#38](https://github.com/T1itm/pick-one/issues/38), [PR #40](https://github.com/T1itm/pick-one/pull/40))
+- Reviews: [PR #4](https://github.com/T1itm/pick-one/pull/4), [PR #11](https://github.com/T1itm/pick-one/pull/11), [PR #16](https://github.com/T1itm/pick-one/pull/16), [PR #22](https://github.com/T1itm/pick-one/pull/22), [PR #45](https://github.com/T1itm/pick-one/pull/45)
 
 ### sdjun25
 - Project structure and CI ([PR #4](https://github.com/T1itm/pick-one/pull/4))
@@ -42,8 +43,10 @@ Sample input: enter names separated by commas, for example `Dongjun, Seungho, Ji
 - Spinner web page ([#21](https://github.com/T1itm/pick-one/issues/21), [PR #22](https://github.com/T1itm/pick-one/pull/22))
 - Spinning wheel animation on the spinner page ([#31](https://github.com/T1itm/pick-one/issues/31), [PR #32](https://github.com/T1itm/pick-one/pull/32))
 - CI maintenance: GitHub Actions update ([#25](https://github.com/T1itm/pick-one/issues/25), [PR #26](https://github.com/T1itm/pick-one/pull/26))
+- Home page redesign with the Pickle mascot ([#41](https://github.com/T1itm/pick-one/issues/41), [PR #42](https://github.com/T1itm/pick-one/pull/42))
+- README limitations update after the animation PRs ([#44](https://github.com/T1itm/pick-one/issues/44), [PR #45](https://github.com/T1itm/pick-one/pull/45))
 - Final submission document ([#27](https://github.com/T1itm/pick-one/issues/27), [PR #28](https://github.com/T1itm/pick-one/pull/28))
-- Reviews: [PR #5](https://github.com/T1itm/pick-one/pull/5), [PR #13](https://github.com/T1itm/pick-one/pull/13), [PR #19](https://github.com/T1itm/pick-one/pull/19), [PR #24](https://github.com/T1itm/pick-one/pull/24), [PR #33](https://github.com/T1itm/pick-one/pull/33), [PR #36](https://github.com/T1itm/pick-one/pull/36), [PR #37](https://github.com/T1itm/pick-one/pull/37)
+- Reviews: [PR #5](https://github.com/T1itm/pick-one/pull/5), [PR #13](https://github.com/T1itm/pick-one/pull/13), [PR #19](https://github.com/T1itm/pick-one/pull/19), [PR #24](https://github.com/T1itm/pick-one/pull/24), [PR #33](https://github.com/T1itm/pick-one/pull/33), [PR #36](https://github.com/T1itm/pick-one/pull/36), [PR #37](https://github.com/T1itm/pick-one/pull/37), [PR #39](https://github.com/T1itm/pick-one/pull/39)
 
 ### godyanya5252
 - CONTRIBUTING guide and PR template ([#3](https://github.com/T1itm/pick-one/issues/3), [PR #5](https://github.com/T1itm/pick-one/pull/5))
@@ -51,7 +54,8 @@ Sample input: enter names separated by commas, for example `Dongjun, Seungho, Ji
 - README setup instructions and contributing link ([#17](https://github.com/T1itm/pick-one/issues/17), [PR #19](https://github.com/T1itm/pick-one/pull/19))
 - Dice duel web page ([#23](https://github.com/T1itm/pick-one/issues/23), [PR #24](https://github.com/T1itm/pick-one/pull/24))
 - README example usage and current limitations ([#34](https://github.com/T1itm/pick-one/issues/34), [PR #37](https://github.com/T1itm/pick-one/pull/37))
-- Reviews: [PR #2](https://github.com/T1itm/pick-one/pull/2), [PR #10](https://github.com/T1itm/pick-one/pull/10), [PR #14](https://github.com/T1itm/pick-one/pull/14), [PR #16](https://github.com/T1itm/pick-one/pull/16), [PR #20](https://github.com/T1itm/pick-one/pull/20), [PR #22](https://github.com/T1itm/pick-one/pull/22), [PR #26](https://github.com/T1itm/pick-one/pull/26), [PR #29](https://github.com/T1itm/pick-one/pull/29), [PR #32](https://github.com/T1itm/pick-one/pull/32)
+- Dice duel web animation with two dice and the lowest total ([PR #39](https://github.com/T1itm/pick-one/pull/39))
+- Reviews: [PR #2](https://github.com/T1itm/pick-one/pull/2), [PR #10](https://github.com/T1itm/pick-one/pull/10), [PR #14](https://github.com/T1itm/pick-one/pull/14), [PR #16](https://github.com/T1itm/pick-one/pull/16), [PR #20](https://github.com/T1itm/pick-one/pull/20), [PR #22](https://github.com/T1itm/pick-one/pull/22), [PR #26](https://github.com/T1itm/pick-one/pull/26), [PR #29](https://github.com/T1itm/pick-one/pull/29), [PR #32](https://github.com/T1itm/pick-one/pull/32), [PR #42](https://github.com/T1itm/pick-one/pull/42)
 
 ## Development examples
 
@@ -72,10 +76,11 @@ Sample input: enter names separated by commas, for example `Dongjun, Seungho, Ji
 ## Known limitations
 - Runs only on a local machine. There are no accounts, online play, or saved history.
 - All three games (ladder, spinner, dice duel) work in both the terminal and the web version.
-- Only the spinner page has an animation. The ladder and dice duel pages show the result without animation.
+- All three web pages have animations: the spinner wheel turns, each player's two dice roll, and the ladder draws each player's path.
+- The dice duel rules differ between versions: in the terminal each player rolls one die and the highest roll wins; on the web page each player rolls two dice and the lowest total is picked.
 - Ladder results are random, so the same names and results can give a different outcome each time.
 - On macOS, port 5000 may clash with AirPlay Receiver. The README explains how to run on another port.
-- Tested by CI on Ubuntu with Python 3.12 (87 tests at the assessed commit).
+- Tested by CI on Ubuntu with Python 3.12 (95 tests at the assessed commit).
 
 ## Changes after the assessed version
 - This document (`docs/SUBMISSION.md`) was finished and merged after the assessed commit ([PR #28](https://github.com/T1itm/pick-one/pull/28)). It does not change any code.
