@@ -54,8 +54,8 @@ Sample input: enter names separated by commas, for example `Dongjun, Seungho, Ji
 - README setup instructions and contributing link ([#17](https://github.com/T1itm/pick-one/issues/17), [PR #19](https://github.com/T1itm/pick-one/pull/19))
 - Dice duel web page ([#23](https://github.com/T1itm/pick-one/issues/23), [PR #24](https://github.com/T1itm/pick-one/pull/24))
 - README example usage and current limitations ([#34](https://github.com/T1itm/pick-one/issues/34), [PR #37](https://github.com/T1itm/pick-one/pull/37))
-- Dice duel web animation with two dice and the lowest total ([PR #39](https://github.com/T1itm/pick-one/pull/39))
-- Reviews: [PR #2](https://github.com/T1itm/pick-one/pull/2), [PR #10](https://github.com/T1itm/pick-one/pull/10), [PR #14](https://github.com/T1itm/pick-one/pull/14), [PR #16](https://github.com/T1itm/pick-one/pull/16), [PR #20](https://github.com/T1itm/pick-one/pull/20), [PR #22](https://github.com/T1itm/pick-one/pull/22), [PR #26](https://github.com/T1itm/pick-one/pull/26), [PR #29](https://github.com/T1itm/pick-one/pull/29), [PR #32](https://github.com/T1itm/pick-one/pull/32), [PR #42](https://github.com/T1itm/pick-one/pull/42)
+- Dice duel web animation with two dice and the lowest total ([#43](https://github.com/T1itm/pick-one/issues/43), [PR #39](https://github.com/T1itm/pick-one/pull/39))
+- Reviews: [PR #2](https://github.com/T1itm/pick-one/pull/2), [PR #10](https://github.com/T1itm/pick-one/pull/10), [PR #14](https://github.com/T1itm/pick-one/pull/14), [PR #16](https://github.com/T1itm/pick-one/pull/16), [PR #20](https://github.com/T1itm/pick-one/pull/20), [PR #22](https://github.com/T1itm/pick-one/pull/22), [PR #26](https://github.com/T1itm/pick-one/pull/26), [PR #29](https://github.com/T1itm/pick-one/pull/29), [PR #32](https://github.com/T1itm/pick-one/pull/32), [PR #40](https://github.com/T1itm/pick-one/pull/40), [PR #42](https://github.com/T1itm/pick-one/pull/42)
 
 ## Development examples
 
