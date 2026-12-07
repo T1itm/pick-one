@@ -9,7 +9,7 @@ from pick_one.web.games.spinner import bp as spinner_bp
 GAMES = [
     {"name": "Ladder", "endpoint": "ladder.page", "description": "Match each player to a result."},
     {"name": "Spinner", "endpoint": "spinner.page", "description": "Pick one item at random."},
-    {"name": "Dice duel", "endpoint": "dice.page", "description": "The highest roll wins."},
+    {"name": "Dice duel", "endpoint": "dice.page", "description": "Roll two dice; the lowest total is picked."},
 ]
 
 
