@@ -9,6 +9,7 @@ from pick_one.ladder import (
     build_ladder,
     compute_outcomes,
     parse_items,
+    trace,
     validate_names,
     validate_results,
 )
@@ -25,6 +26,7 @@ def page():
     results = []
     ladder = None
     matched = []
+    paths = []
     error = None
 
     if request.method == "POST":
@@ -43,6 +45,12 @@ def page():
             ladder = build_ladder(len(names), rng=current_app.config.get("RNG"))
             outcomes = compute_outcomes(ladder, len(names))
             matched = [(name, results[end]) for name, end in zip(names, outcomes)]
+            # paths[i][k] is the line player i is on after the first k rows, so the page
+            # can animate the walk. It reuses trace(), so the rules stay in one place.
+            paths = [
+                [trace(ladder[:rows], start) for rows in range(len(ladder) + 1)]
+                for start in range(len(names))
+            ]
 
     return render_template(
         "ladder.html",
@@ -52,6 +60,7 @@ def page():
         results=results,
         ladder=ladder,
         matched=matched,
+        paths=paths,
         error=error,
         min_players=MIN_PLAYERS,
         max_players=MAX_PLAYERS,

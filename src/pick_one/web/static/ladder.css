@@ -40,3 +40,76 @@
 .ladder-page .matches {
   padding-left: 20px;
 }
+
+/* Path animation (ladder.js) */
+.ladder-page .player {
+  cursor: pointer;
+}
+
+.ladder-page .player:focus {
+  outline: none;
+}
+
+.ladder-page .hit-area {
+  fill: transparent;
+  stroke: transparent;
+}
+
+.ladder-page .player:hover .hit-area,
+.ladder-page .player:focus .hit-area {
+  fill: #eef1fa;
+  stroke: #1d2b53;
+}
+
+.ladder-page .player:hover .label,
+.ladder-page .player:focus .label {
+  font-weight: 700;
+}
+
+.ladder-page .trace {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.ladder-page .dot {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.ladder-page .label.hit {
+  font-weight: 700;
+}
+
+.ladder-page .ladder-hint {
+  margin: 4px 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.ladder-page .ladder-controls {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.ladder-page .ladder-controls button {
+  padding: 8px 18px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: #1d2b53;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ladder-page .ladder-controls button:hover {
+  background: #2c3e75;
+}
+
+.ladder-page .matches li {
+  padding-left: 8px;
+  border-left: 4px solid transparent;
+}

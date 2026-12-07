@@ -34,9 +34,14 @@
   {% set rail_bottom = rail_top + (ladder|length + 1) * row_gap %}
   {% set width = left * 2 + (count - 1) * gap %}
   {% set height = rail_bottom + 36 %}
-  <svg class="ladder" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="Ladder for {{ count }} players">
+  <svg class="ladder" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}" aria-label="Ladder for {{ count }} players"
+       data-left="{{ left }}" data-gap="{{ gap }}" data-row-gap="{{ row_gap }}" data-rail-top="{{ rail_top }}" data-rail-bottom="{{ rail_bottom }}"
+       data-paths='{{ paths|tojson }}'>
     {% for name in names %}
-    <text class="label" x="{{ left + loop.index0 * gap }}" y="20" text-anchor="middle">{{ name }}</text>
+    <g class="player" data-index="{{ loop.index0 }}" role="button" tabindex="0" aria-label="Follow the path of {{ name }}">
+      <rect class="hit-area" x="{{ left + loop.index0 * gap - 40 }}" y="2" width="80" height="24" rx="6"/>
+      <text class="label" x="{{ left + loop.index0 * gap }}" y="20" text-anchor="middle">{{ name }}</text>
+    </g>
     <line class="rail" x1="{{ left + loop.index0 * gap }}" y1="{{ rail_top }}" x2="{{ left + loop.index0 * gap }}" y2="{{ rail_bottom }}"/>
     {% endfor %}
     {% for row in ladder %}
@@ -47,15 +52,27 @@
     {% endif %}
     {% endfor %}
     {% endfor %}
+    <g class="paths"></g>
     {% for result in results %}
-    <text class="label" x="{{ left + loop.index0 * gap }}" y="{{ rail_bottom + 22 }}" text-anchor="middle">{{ result }}</text>
+    <text class="label result" data-index="{{ loop.index0 }}" x="{{ left + loop.index0 * gap }}" y="{{ rail_bottom + 22 }}" text-anchor="middle">{{ result }}</text>
     {% endfor %}
   </svg>
-  <ul class="matches">
+  <p class="ladder-hint" hidden>Click a name to follow its path, or show every result at once.</p>
+  <div class="ladder-controls" hidden>
+    <button type="button" id="show-all">Show all results</button>
+    <button type="button" id="reset-paths">Reset</button>
+  </div>
+  <ul class="matches" id="matches" aria-live="polite">
     {% for name, result in matched %}
     <li>{{ name }} -&gt; {{ result }}</li>
     {% endfor %}
   </ul>
   {% endif %}
 </section>
+{% endblock %}
+
+{% block scripts %}
+{% if ladder %}
+<script src="{{ url_for('static', filename='ladder.js') }}"></script>
+{% endif %}
 {% endblock %}
